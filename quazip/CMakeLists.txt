@@ -2,7 +2,7 @@ project(QuaZip_Library VERSION ${QUAZIP_LIB_VERSION})
 
 include(GNUInstallDirs) # configurable CMAKE_INSTALL_*DIR
 
-cmake_minimum_required(VERSION 3.13)
+#cmake_minimum_required(VERSION 3.13)
 
 set(QUAZIP_HEADERS
         JlCompress.h
@@ -72,7 +72,9 @@ if(BUILD_SHARED_LIBS)
 else()
 	target_compile_definitions(${QUAZIP_LIB_TARGET_NAME} PUBLIC QUAZIP_STATIC) # suppress dllimport
 endif()
-target_link_directories(${QUAZIP_LIB_TARGET_NAME} PUBLIC ${QUAZIP_LBD})
+if(NOT (CMAKE_VERSION VERSION_LESS "3.13"))
+        target_link_directories(${QUAZIP_LIB_TARGET_NAME} PUBLIC ${QUAZIP_LBD})
+endif()
 
 include(CMakePackageConfigHelpers)
 

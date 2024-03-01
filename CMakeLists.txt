@@ -8,7 +8,7 @@ cmake_minimum_required(VERSION 3.5...3.18)
 
 project(QuaZip VERSION 1.4)
 
-include(cmake/clone-repo.cmake)
+#include(cmake/clone-repo.cmake)
 
 set(QUAZIP_LIB_VERSION ${QuaZip_VERSION})
 set(QUAZIP_LIB_SOVERSION 1.4.0)
